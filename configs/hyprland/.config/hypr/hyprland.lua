@@ -41,7 +41,7 @@ hl.monitor({
 ---------------------
 
 -- Set programs that you use
-local terminal    = "ghostty"
+local terminal    = "kitty"
 local fileManager = "thunar"
 
 
@@ -55,6 +55,8 @@ local fileManager = "thunar"
 -- Or execute your favorite apps at launch like this:
 --
 hl.on("hyprland.start", function ()
+  hl.exec_cmd("qs")
+  hl.exec_cmd("hyprpaper")
   hl.exec_cmd("dunst")
   hl.exec_cmd("xrandr --output DP-5 --primary")
   hl.exec_cmd("fcitx5")
@@ -93,10 +95,17 @@ hl.config({
   ecosystem = {
     enforce_permissions = true,
   },
+  render = {
+      cm_auto_hdr = 0,
+      direct_scanout = 0,
+  },
 })
 
-hl.permission("/usr/(bin|local/bin)/grim", "screencopy", "allow")
-hl.permission("/usr/(lib|libexec|lib64)/xdg-desktop-portal-hyprland", "screencopy", "allow")
+hl.permission({ binary = "/usr/(bin|local/bin)/grim", type = "screencopy", mode = "allow" })
+hl.permission({ binary = "/usr/(lib|libexec|lib64)/xdg-desktop-portal-hyprland", type = "screencopy", mode = "allow" })
+hl.permission({ binary = "/usr/bin/wayvnc", type = "cursorpos", mode = "allow" })
+hl.permission({ binary = "/usr/bin/wayvnc", type = "screencopy", mode = "allow" })
+hl.permission({ binary = "/usr/bin/sunshine", type = "screencopy", mode = "allow" })
 -- hl.permission("/usr/(bin|local/bin)/hyprpm", "plugin", "allow")
 
 
@@ -294,6 +303,10 @@ hl.device({
 -- See https://wiki.hypr.land/Configuring/Basics/Binds/ for more
 local mainMod = "SUPER" -- Sets "Windows" key as main modifier
 
+-- Quickshell
+hl.bind("SUPER + PERIOD", hl.dsp.global("quickshell:toggle-bar"))
+hl.bind("SUPER + COMMA", hl.dsp.global("quickshell:toggle-monitor"))
+
 -- OBS
 hl.bind("mouse:276", hl.dsp.pass({window = "class:^(TeamSpeak 3)$"}))
 hl.bind("SUPER + F15", hl.dsp.send_shortcut({ mods = "SUPER", key = "F1", window = "class:^(com\\.obsproject\\.Studio)$" }))
@@ -311,6 +324,9 @@ hl.bind("XF86AudioLowerVolume", hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO
 hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd("wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ 2.5%+"))
 hl.bind("XF86AudioMute", hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"))
 
+-- -- J mod
+hl.bind("SUPER + J", hl.dsp.layout("togglesplit"))
+
 -- L mod
 hl.bind("SUPER + L", hl.dsp.focus({ workspace = "99" }))
 hl.bind("SUPER + SHIFT + L", hl.dsp.window.move({ workspace = "99" }))
@@ -324,7 +340,7 @@ hl.bind("SUPER + ALT + left", hl.dsp.window.move({ direction = "left" }))
 hl.bind("SUPER + ALT + right", hl.dsp.window.move({ direction = "right" }))
 -- alternative
 -- bind = $mainMod ALT, left, movewindow, mon:1
--- bind = $mainMod ALT, right, movewindow, mon:0
+-- bind = $mainMod ALT, right, movewindow, mon:-1
 
 -- Move focus
 hl.bind("SUPER + left",  hl.dsp.focus({ direction = "left" }))
@@ -339,7 +355,9 @@ hl.bind("SUPER + N", hl.dsp.exec_cmd("rofi -show drun"))
 hl.bind("SUPER + E", hl.dsp.exec_cmd("rofi -show window"))
 
 -- Misc
-hl.bind("ALT + Escape", hl.dsp.window.kill("activewindow"))
+-- hl.bind("ALT + Escape", hl.dsp.window.kill("activewindow"))
+hl.bind("ALT + Escape", hl.dsp.window.close("activewindow"))
+hl.bind("SHIFT + ALT + Escape", hl.dsp.window.kill("activewindow"))
 hl.bind("SUPER + F", function()
     hl.dispatch(hl.dsp.window.float({ action = "toggle" }))
     hl.dispatch(hl.dsp.window.center())
@@ -413,7 +431,6 @@ hl.window_rule({
         fullscreen = false,
         pin        = false,
     },
-
     no_focus = true,
 })
 
@@ -433,12 +450,16 @@ hl.window_rule({
     float = true,
 })
 
+-- Quickshell Monitor Window
 hl.config({
     hl.window_rule({
-        name  = "discord",
-        match = { class = "^(vesktop)$" },
-        workspace = "discord",
-    }),
+        name = "QS floating windows",
+        match = { title = "^(QS floating - .*)$" },
+        float = true,
+    })
+})
+
+hl.config({
     hl.workspace_rule({
         workspace = "1",
         monitor = "DP-5",
@@ -488,6 +509,11 @@ hl.config({
         monitor = "HDMI-A-5",
         persistent = true,
         default_name = "discord"
+    }),
+    hl.window_rule({
+        name  = "discord",
+        workspace = "999",
+        match = { class = "^(vesktop)$" },
     }),
 })
 

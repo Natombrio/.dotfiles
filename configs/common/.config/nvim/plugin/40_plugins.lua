@@ -1,7 +1,6 @@
 vim.pack.add({
     "https://github.com/folke/tokyonight.nvim",
     "https://github.com/nvim-mini/mini.nvim",
-    "https://github.com/supermaven-inc/supermaven-nvim",
     "https://github.com/nvim-treesitter/nvim-treesitter",
     "https://github.com/rachartier/tiny-inline-diagnostic.nvim",
     "https://github.com/neovim/nvim-lspconfig",
@@ -21,11 +20,14 @@ vim.cmd.colorscheme("tokyonight-storm")
 require("mini.icons").setup()
 MiniIcons.tweak_lsp_kind("replace")
 require("mini.completion").setup({
-    lsp_completion = { source_func = "omnifunc", auto_setup = true, process_items = process_items },
+    lsp_completion = { source_func = "completefunc", auto_setup = true, process_items = nil },
     window = {
         info = { height = 25, width = 80, border = "single" },
         signature = { height = 25, width = 80, border = "single" },
     },
+    mappings = {
+        force_twostep = '<C-l>',
+    }
 })
 require("mini.extra").setup()
 require("mini.pick").setup({
@@ -58,16 +60,6 @@ MiniPick.registry.registry = function()
     })
 end
 vim.keymap.set("n", "<C-p>", MiniPick.registry.registry)
-
--- supermaven
-require("supermaven-nvim").setup({
-    keymaps = {
-        accept_word = "<A-h>",
-        accept_suggestion = "<A-,>",
-        clear_suggestion = "<A-.>",
-    },
-    ignore_filetypes = { "bigfile" },
-})
 
 -- treesitter
 require("nvim-treesitter").setup()

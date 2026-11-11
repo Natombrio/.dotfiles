@@ -79,3 +79,8 @@ end
 if type -q zmx
     zmx completions fish | source
 end
+
+if type -q npm
+    set -Ux npm_config_prefix "$HOME/.local"
+    fish_add_path $HOME/.local/bin
+end
