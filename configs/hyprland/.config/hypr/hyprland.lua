@@ -81,6 +81,7 @@ hl.env("XCURSOR_SIZE", "30")
 hl.env("HYPRCURSOR_SIZE", "30")
 hl.env("XDG_SESSION_TYPE", "wayland")
 hl.env("__GLX_VENDOR_LIBRARY_NAME", "nvidia")
+hl.env("SSH_AUTH_SOCK", os.getenv("XDG_RUNTIME_DIR") .. "/ssh-agent.socket")
 
 
 -----------------------

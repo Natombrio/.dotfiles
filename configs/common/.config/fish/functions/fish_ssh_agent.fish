@@ -13,11 +13,17 @@ function __ssh_agent_is_started -d "check if ssh agent is already started"
 end
 
 
-function __ssh_agent_start -d "start a new ssh agent"
-   ssh-agent -c | sed 's/^echo/#echo/' > $SSH_ENV
-   chmod 600 $SSH_ENV
-   source $SSH_ENV > /dev/null
-   true  # suppress errors from setenv, i.e. set -gx
+function __ssh_agent_start
+    if set -q HYPRLAND_INSTANCE_SIGNATURE; and set -q XDG_RUNTIME_DIR
+        # Fixed socket for Hyprland
+        ssh-agent -a "$XDG_RUNTIME_DIR/ssh-agent.socket" -c | sed 's/^echo/#echo/' > $SSH_ENV
+    else
+        # Original behavior for WSL and other environments
+        ssh-agent -c | sed 's/^echo/#echo/' > $SSH_ENV
+    end
+
+    chmod 600 $SSH_ENV
+    source $SSH_ENV > /dev/null
 end
 
 
