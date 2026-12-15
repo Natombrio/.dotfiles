@@ -1,3 +1,6 @@
+right_format = ""
+follow_symlinks = false
+
 [directory]
 style = "blue bold"
 
@@ -32,13 +35,19 @@ disabled = true
 format = '\[[$duration]($style)\]'
 
 [lua]
-format = '\[[$symbol($version)]($style)\]'
+format = '\[[$symbol]($style)\]'
 
 [python]
-format = '\[[${symbol}${pyenv_prefix}(${version})(\($virtualenv\))]($style)\]'
+format = '\[[${symbol}${pyenv_prefix}(\($virtualenv\))]($style)\]'
+symbol = 'py'
 
 [rust]
-format = '\[[$symbol($version)]($style)\]'
+format = '\[[$symbol]($style)\]'
+symbol = 'rs'
+
+[nodejs]
+format = '\[[$symbol]($style)\]'
+symbol = 'nd'
 
 [gcloud]
 disabled = true
@@ -46,7 +55,5 @@ disabled = true
 [username]
 format = '\[[$user]($style)\]'
 
-[env_var.ZMX_SESSION]
-variable = "ZMX_SESSION"
-format = '\[[$env_value](#909090)\]'
-
+[time]
+disabled = true
