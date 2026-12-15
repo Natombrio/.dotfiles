@@ -1,6 +1,9 @@
 right_format = ""
 follow_symlinks = false
 
+[[battery.display]]
+threshold = 25
+
 [directory]
 style = "blue bold"
 
