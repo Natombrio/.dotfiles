@@ -36,6 +36,7 @@ hl.monitor({
 })
 
 
+
 ---------------------
 ---- MY PROGRAMS ----
 ---------------------
@@ -82,6 +83,7 @@ hl.env("HYPRCURSOR_SIZE", "30")
 hl.env("XDG_SESSION_TYPE", "wayland")
 hl.env("__GLX_VENDOR_LIBRARY_NAME", "nvidia")
 hl.env("SSH_AUTH_SOCK", os.getenv("XDG_RUNTIME_DIR") .. "/ssh-agent.socket")
+
 
 
 -----------------------
@@ -364,7 +366,30 @@ hl.bind("SUPER + F", function()
     hl.dispatch(hl.dsp.window.center())
 end)
 hl.bind("SUPER + P", hl.dsp.window.fullscreen())
-hl.bind("ALT + TAB", hl.dsp.focus({ last = true }))
+
+local function cycle_windows()
+    local windows = {}
+    for _, m in ipairs(hl.get_monitors()) do
+        for _, w in ipairs(hl.get_workspace_windows(m.active_workspace)) do
+            windows[#windows + 1] = w.address
+        end
+    end
+    if #windows < 2 then return end
+    local active = hl.get_active_window()
+    local current = 1
+    for i, address in ipairs(windows) do
+        if address == active.address then
+            current = i
+            break
+        end
+    end
+    local next = current % #windows + 1
+    hl.dispatch(hl.dsp.focus({
+        window = "address:" .. windows[next]
+    }))
+end
+hl.bind("ALT + TAB", cycle_windows)
+
 hl.bind("SUPER + SHIFT + n", hl.dsp.window.swap({ direction = "left" }))
 hl.bind("SUPER + SHIFT + o", hl.dsp.window.swap({ direction = "right" }))
 
