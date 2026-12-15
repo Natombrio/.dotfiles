@@ -36,6 +36,10 @@ if type -q device_specific
     device_specific
 end
 
+if set -q XDG_RUNTIME_DIR; and not set -q SSH_AUTH_SOCK
+    set -gx SSH_AUTH_SOCK "$XDG_RUNTIME_DIR/ssh-agent.socket"
+end
+
 if status is-interactive
     set -gx ATUIN_NOBIND "true"
     atuin init fish | source
@@ -44,11 +48,6 @@ end
 
 # Paths
 fish_add_path ~/.local/bin/
-
-# Programs
-## SSH agent
-fish_ssh_agent
-
 
 ## Starship
 if type -q starship
@@ -68,16 +67,14 @@ end
 ## Sccache
 if type -q sccache
     set -x RUSTC_WRAPPER ~/.cargo/bin/sccache
+    set -Ux SCCACHE_DIR ~/.cache/sccache
+    set -Ux SCCACHE_CACHE_SIZE 30G
 end
 
 # bun
 if type -q bun
     set -x BUN_INSTALL "$HOME/.bun"
     set -x PATH $BUN_INSTALL/bin $PATH
-end
-
-if type -q zmx
-    zmx completions fish | source
 end
 
 if type -q npm
