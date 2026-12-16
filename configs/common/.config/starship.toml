@@ -39,6 +39,7 @@ format = '\[[$duration]($style)\]'
 
 [lua]
 format = '\[[$symbol]($style)\]'
+symbol = 'lua'
 
 [python]
 format = '\[[${symbol}${pyenv_prefix}(\($virtualenv\))]($style)\]'
