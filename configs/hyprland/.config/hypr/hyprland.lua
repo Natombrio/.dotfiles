@@ -15,14 +15,14 @@
 
 -- See https://wiki.hypr.land/Configuring/Basics/Monitors/
 hl.monitor({
-    output   = "DP-5",
+    output   = "desc:ASUSTek",
     mode     = "3840x2160@240",
     position = "0x0",
     scale    = "auto",
 })
 
 hl.monitor({
-    output   = "HDMI-A-5",
+    output   = "desc:Eizo",
     mode     = "1920x1080@60",
     position = "3840x800",
     scale    = "auto",

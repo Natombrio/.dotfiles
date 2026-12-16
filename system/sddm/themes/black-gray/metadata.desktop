@@ -1,0 +1,15 @@
+[SddmGreeterTheme]
+Name=Black Gray
+Description=Maldives variant: black background, flat gray box
+Author=Abdurrahman AVCI
+Copyright=(c) 2013, Abdurrahman AVCI
+License=CC-BY-SA
+Type=sddm-theme
+Version=0.1
+Website=https://github.com/sddm/sddm
+MainScript=Main.qml
+ConfigFile=theme.conf
+Email=abdurrahmanavci@gmail.com
+Theme-Id=black-gray
+Theme-API=2.0
+QtVersion=6
