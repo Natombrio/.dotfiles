@@ -15,14 +15,14 @@
 
 -- See https://wiki.hypr.land/Configuring/Basics/Monitors/
 hl.monitor({
-    output   = "desc:ASUSTek",
+    output   = "DP-3",
     mode     = "3840x2160@240",
     position = "0x0",
     scale    = "auto",
 })
 
 hl.monitor({
-    output   = "desc:Eizo",
+    output   = "HDMI-A-1",
     mode     = "1920x1080@60",
     position = "3840x800",
     scale    = "auto",
@@ -59,7 +59,7 @@ hl.on("hyprland.start", function ()
   hl.exec_cmd("qs")
   hl.exec_cmd("hyprpaper")
   hl.exec_cmd("dunst")
-  hl.exec_cmd("xrandr --output DP-5 --primary")
+  hl.exec_cmd("xrandr --output DP-3 --primary")
   hl.exec_cmd("fcitx5")
   hl.exec_cmd("protonmail-bridge -n")
   hl.exec_cmd("dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP")
@@ -283,7 +283,7 @@ hl.config({
     },
 
     cursor = {
-        default_monitor = "DP-5",
+        default_monitor = "DP-3",
         no_warps = true,
         no_hardware_cursors = 2,
     },
@@ -490,51 +490,51 @@ hl.config({
 hl.config({
     hl.workspace_rule({
         workspace = "1",
-        monitor = "DP-5",
+        monitor = "DP-3",
         default = true,
         persistent = true,
     }),
     hl.workspace_rule({
         workspace = "2",
-        monitor = "DP-5",
+        monitor = "DP-3",
         persistent = false,
     }),
     hl.workspace_rule({
         workspace = "3",
-        monitor = "DP-5",
+        monitor = "DP-3",
         persistent = false,
     }),
     hl.workspace_rule({
         workspace = "4",
-        monitor = "DP-5",
+        monitor = "DP-3",
         persistent = false,
     }),
     hl.workspace_rule({
         workspace = "5",
-        monitor = "DP-5",
+        monitor = "DP-3",
         persistent = false,
     }),
     hl.workspace_rule({
         workspace = "99",
-        monitor = "HDMI-A-5",
+        monitor = "HDMI-A-1",
         persistent = true,
         default = true,
     }),
     hl.workspace_rule({
         workspace = "10",
-        monitor = "HDMI-A-5",
+        monitor = "HDMI-A-1",
         persistent = true,
         default_name = "monitoring"
     }),
     hl.workspace_rule({
         workspace = "998",
-        monitor = "HDMI-A-5",
+        monitor = "HDMI-A-1",
         persistent = true,
         default_name = "logs"
     }),
     hl.workspace_rule({
         workspace = "999",
-        monitor = "HDMI-A-5",
+        monitor = "HDMI-A-1",
         persistent = true,
         default_name = "discord"
     }),
