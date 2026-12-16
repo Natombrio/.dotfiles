@@ -32,6 +32,7 @@ set -x EDITOR nvim
 set -x FZF_DEFAULT_COMMAND fd --hidden --follow --exclude .git
 set -x LOCALE_ARCHIVE /usr/lib/locale/locale-archive
 set -x LLAMA_SERVER_URL http://127.0.0.1:8877
+set -x REX_APP /home/pakke/Tools/rex-rune/target/release/rex-rune
 if type -q device_specific
     device_specific
 end

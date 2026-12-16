@@ -82,6 +82,7 @@ hl.env("XCURSOR_SIZE", "30")
 hl.env("HYPRCURSOR_SIZE", "30")
 hl.env("XDG_SESSION_TYPE", "wayland")
 hl.env("__GLX_VENDOR_LIBRARY_NAME", "nvidia")
+hl.env("QT_QPA_PLATFORMTHEME", "qt6ct")
 hl.env("SSH_AUTH_SOCK", os.getenv("XDG_RUNTIME_DIR") .. "/ssh-agent.socket")
 
 
@@ -109,6 +110,7 @@ hl.permission({ binary = "/usr/(lib|libexec|lib64)/xdg-desktop-portal-hyprland",
 hl.permission({ binary = "/usr/bin/wayvnc", type = "cursorpos", mode = "allow" })
 hl.permission({ binary = "/usr/bin/wayvnc", type = "screencopy", mode = "allow" })
 hl.permission({ binary = "/usr/bin/sunshine", type = "screencopy", mode = "allow" })
+
 -- hl.permission("/usr/(bin|local/bin)/hyprpm", "plugin", "allow")
 
 
