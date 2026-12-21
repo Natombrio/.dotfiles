@@ -67,9 +67,9 @@ if type -q cargo
 end
 ## Sccache
 if type -q sccache
-    set -x RUSTC_WRAPPER ~/.cargo/bin/sccache
-    set -Ux SCCACHE_DIR ~/.cache/sccache
-    set -Ux SCCACHE_CACHE_SIZE 30G
+    set -gx RUSTC_WRAPPER (command -s sccache)
+    set -gx SCCACHE_DIR ~/.cache/sccache
+    set -gx SCCACHE_CACHE_SIZE 30G
 end
 
 # bun
@@ -79,6 +79,6 @@ if type -q bun
 end
 
 if type -q npm
-    set -Ux npm_config_prefix "$HOME/.local"
+    set -gx npm_config_prefix "$HOME/.local"
     fish_add_path $HOME/.local/bin
 end
