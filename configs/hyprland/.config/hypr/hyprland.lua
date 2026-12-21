@@ -110,6 +110,7 @@ hl.permission({ binary = "/usr/(lib|libexec|lib64)/xdg-desktop-portal-hyprland",
 hl.permission({ binary = "/usr/bin/wayvnc", type = "cursorpos", mode = "allow" })
 hl.permission({ binary = "/usr/bin/wayvnc", type = "screencopy", mode = "allow" })
 hl.permission({ binary = "/usr/bin/sunshine", type = "screencopy", mode = "allow" })
+hl.permission({ binary = "/usr/bin/hyprlock", type = "screencopy", mode = "allow" })
 
 -- hl.permission("/usr/(bin|local/bin)/hyprpm", "plugin", "allow")
 
