@@ -12,6 +12,7 @@ alias gcom "git commit"
 alias greb "git rebase"
 alias gP "git push"
 alias gp "git pull"
+alias y "yazi"
 
 function create_herdr_ws
     set -l workspace_name $argv[1]

@@ -356,9 +356,8 @@ hl.bind("SUPER + down",  hl.dsp.focus({ direction = "down" }))
 
 -- Apps
 hl.bind("ALT + L", hl.dsp.exec_cmd(terminal))
-hl.bind("ALT + E", hl.dsp.exec_cmd(fileManager))
+hl.bind("SUPER + E", hl.dsp.exec_cmd(fileManager))
 hl.bind("SUPER + N", hl.dsp.exec_cmd("rofi -show drun"))
-hl.bind("SUPER + E", hl.dsp.exec_cmd("rofi -show window"))
 
 -- Misc
 -- hl.bind("ALT + Escape", hl.dsp.window.kill("activewindow"))

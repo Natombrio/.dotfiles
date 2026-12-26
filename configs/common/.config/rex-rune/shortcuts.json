@@ -1,8 +1,5 @@
 {
   "shortcuts": [
-    {"keys": "ctrl+tab", "action": null},
-    {"keys": "ctrl+shift+tab", "action": null},
-    {"keys": "ctrl+shift+f", "action": null},
-    {"keys": "ctrl+shift+k", "action": "session.rename"}
+    { "keys": "ctrl+shift+f", "action": null }
   ]
 }
