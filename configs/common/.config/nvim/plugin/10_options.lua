@@ -66,6 +66,10 @@ vim.filetype.add({
     },
 })
 
+if vim.env.TERM_PROGRAM == "rex" then
+    vim.g.clipboard = "osc52"
+end
+
 local augroup = vim.api.nvim_create_augroup
 local NatombrioGroup = augroup("Natombrio", {})
 
@@ -117,32 +121,3 @@ autocmd("LspAttach", {
     end,
 })
 
-local follow_augroup = vim.api.nvim_create_augroup("FileFollow", { clear = true })
-local _follow_enabled = false
-
-local function set_follow(state)
-    _follow_enabled = state
-    if state then
-        vim.o.updatetime = 2000 -- Lower default (4000) so it fires faster
-        vim.api.nvim_create_autocmd({ "BufEnter", "CursorHold", "CursorHoldI", "FocusGained" }, {
-            group = follow_augroup,
-            callback = function(args)
-                if not vim.bo[args.buf].readonly then
-                    vim.cmd.checktime()
-                end
-            end,
-        })
-        vim.notify("Auto-reload enabled", vim.log.levels.INFO)
-    else
-        vim.api.nvim_clear_autocmds({ group = follow_augroup })
-        vim.notify("Auto-reload disabled", vim.log.levels.WARN)
-    end
-end
-
-vim.api.nvim_create_user_command("Follow", function(args)
-    if args.bang then
-        set_follow(false)
-    else
-        set_follow(not _follow_enabled)
-    end
-end, { bang = true, desc = "Toggle auto-reload on external file changes" })
