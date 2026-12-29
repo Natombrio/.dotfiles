@@ -356,6 +356,7 @@ hl.bind("SUPER + down",  hl.dsp.focus({ direction = "down" }))
 
 -- Apps
 hl.bind("ALT + L", hl.dsp.exec_cmd(terminal))
+hl.bind("CTRL + ALT + L", hl.dsp.exec_cmd(terminal, { float = true, center = true, size = "1000 700" }))
 hl.bind("SUPER + E", hl.dsp.exec_cmd(fileManager))
 hl.bind("SUPER + N", hl.dsp.exec_cmd("rofi -show drun"))
 
