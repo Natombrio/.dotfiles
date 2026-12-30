@@ -311,7 +311,26 @@ local mainMod = "SUPER" -- Sets "Windows" key as main modifier
 
 -- Quickshell
 hl.bind("SUPER + PERIOD", hl.dsp.global("quickshell:toggle-bar"))
-hl.bind("SUPER + COMMA", hl.dsp.global("quickshell:toggle-monitor"))
+-- hl.bind("SUPER + COMMA", hl.dsp.global("quickshell:toggle-monitor"))
+local function toggle_app(key, name, class, cmd)
+    local special = "special:" .. name
+    local selector = "class:^(" .. class .. ")$"
+
+    hl.bind(key, function ()
+        local win = hl.get_window(selector)
+
+        if not win then
+            hl.exec_cmd(cmd)
+        elseif win.workspace and win.workspace.name == special then
+            hl.dispatch(hl.dsp.window.move({ workspace = hl.get_active_workspace(), window = win }))
+        else
+            hl.dispatch(hl.dsp.window.move({ workspace = special, window = win, follow = false }))
+        end
+    end)
+end
+
+toggle_app("SUPER + COMMA", "myp", "myp", "/home/pakke/.local/bin/myp --gui")
+toggle_app("SUPER + R", "rex", "dev.shuv.rex-rune", "/home/pakke/Tools/rex-rune/target/release/rex-rune")
 
 -- OBS
 hl.bind("mouse:276", hl.dsp.pass({window = "class:^(TeamSpeak 3)$"}))
@@ -479,7 +498,15 @@ hl.window_rule({
     float = true,
 })
 
--- Quickshell Monitor Window
+-- myp Window
+hl.config({
+    hl.window_rule({
+        name = "myp gui",
+        match = { title = "^(myp)$" },
+        float = true,
+    })
+})
+
 hl.config({
     hl.window_rule({
         name = "QS floating windows",
